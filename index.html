@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BSD Engineering Portfolio Prompt Builder</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div>
+        <span class="badge">TCAS Engineering Workshop</span>
+        <h1>BSD Engineering Portfolio Prompt Builder</h1>
+        <p class="subtitle">Fill in your portfolio details below to generate a ready-to-paste AI prompt for the BSD platform.</p>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" id="fillDemoBtn" class="btn btn-secondary">Fill Sample Data</button>
+        <button type="button" id="clearFormBtn" class="btn btn-ghost">Clear All</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-grid">
+    <!-- Left Column: Student Input Form -->
+    <form id="portfolioForm" class="form-column" autocomplete="off">
+      
+      <!-- Section 1: Website Preferences -->
+      <section class="card">
+        <div class="card-header">
+          <span class="step-num">1</span>
+          <h2>Website Design &amp; Language Preferences</h2>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="siteLang">Portfolio Website Language</label>
+            <select id="siteLang" name="siteLang">
+              <option value="English (for International Engineering Programs)">English (International Program)</option>
+              <option value="Thai (ภาษาไทย สำหรับรอบ Portfolio)">Thai (ภาษาไทย)</option>
+              <option value="Bilingual (English headings with Thai descriptions)">Bilingual (English + Thai)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="visualTheme">Visual Style &amp; Color Theme</label>
+            <select id="visualTheme" name="visualTheme">
+              <option value="Clean Navy & White Engineering Blueprint (professional, crisp, academic)">Clean Navy &amp; White Blueprint</option>
+              <option value="Dark Tech & Robotics Mode (dark slate background with cyan/blue accents)">Dark Tech &amp; Robotics Mode</option>
+              <option value="Modern Minimalist Light (high-contrast white, soft gray, and royal blue)">Modern Minimalist Light</option>
+              <option value="Industrial Orange & Charcoal (bold hardware/mechanical engineering aesthetic)">Industrial Orange &amp; Charcoal</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="extraFeatures">Extra Features Wanted on the Website (Optional)</label>
+          <input type="text" id="extraFeatures" name="extraFeatures" placeholder="e.g., Interactive skill badges, project image modal zoom, one-click Copy Email button" />
+        </div>
+      </section>
+
+      <!-- Section 2: Personal Info & Statement -->
+      <section class="card">
+        <div class="card-header">
+          <span class="step-num">2</span>
+          <h2>Your Info &amp; Statement of Purpose</h2>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="fullName">Full Name (and Nickname) *</label>
+            <input type="text" id="fullName" name="fullName" placeholder="e.g., Nattapong Srisuk (Ton)" required />
+          </div>
+          <div class="field">
+            <label for="schoolInfo">High School &amp; Study Program *</label>
+            <input type="text" id="schoolInfo" name="schoolInfo" placeholder="e.g., Triam Udom Suksa (Science-Math, GPAX 3.92)" required />
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="targetMajor">Target University &amp; Engineering Major *</label>
+            <input type="text" id="targetMajor" name="targetMajor" placeholder="e.g., Computer Engineering, Chulalongkorn University" required />
+          </div>
+          <div class="field">
+            <label for="profileImg">Profile Photo Filename / URL in BSD</label>
+            <input type="text" id="profileImg" name="profileImg" placeholder="e.g., profile.jpg (uploaded in BSD)" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="tagline">One-Line Engineering Tagline</label>
+          <input type="text" id="tagline" name="tagline" placeholder="e.g., Building low-cost IoT & robotics solutions for community resilience." />
+        </div>
+        <div class="field">
+          <label for="statement">Statement of Purpose (Why Engineering? What drives you?) *</label>
+          <textarea id="statement" name="statement" rows="4" placeholder="Write 3–5 sentences about what sparked your interest in engineering, your hands-on experience, and what you hope to build or research in university." required></textarea>
+        </div>
+      </section>
+
+      <!-- Section 3: Featured Projects (2 Projects Only) -->
+      <section class="card">
+        <div class="card-header">
+          <span class="step-num">3</span>
+          <h2>Featured Engineering Projects (2 Projects Only)</h2>
+        </div>
+        <p class="section-hint">Focus on depth: explain how you built each project, what technical challenge broke or slowed you down, and how you engineered the solution.</p>
+
+        <!-- Project 1 -->
+        <div class="sub-box">
+          <h3>Project 1</h3>
+          <div class="grid-2">
+            <div class="field">
+              <label for="p1Title">Project 1 Title &amp; Your Role *</label>
+              <input type="text" id="p1Title" name="p1Title" placeholder="e.g., Smart Flood Early-Warning Buoy (Team Lead & Embedded Coder)" required />
+            </div>
+            <div class="field">
+              <label for="p1Skills">Skills &amp; Tools Involved *</label>
+              <input type="text" id="p1Skills" name="p1Skills" placeholder="e.g., C++, ESP32, Ultrasonic Sensor, LoRa, Fusion 360" required />
+            </div>
+          </div>
+          <div class="field">
+            <label for="p1Process">How You Built It (Design, Assembly &amp; Testing) *</label>
+            <textarea id="p1Process" name="p1Process" rows="3" placeholder="Step-by-step: how did you design, wire, code, and test it?" required></textarea>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="p1Challenge">Challenge Faced *</label>
+              <textarea id="p1Challenge" name="p1Challenge" rows="3" placeholder="What technical bug, hardware limit, or sensor noise did you face?" required></textarea>
+            </div>
+            <div class="field">
+              <label for="p1Solution">How You Solved It &amp; Final Result *</label>
+              <textarea id="p1Solution" name="p1Solution" rows="3" placeholder="What fix did you engineer, and what measurable outcome did you get?" required></textarea>
+            </div>
+          </div>
+          <div class="field">
+            <label for="p1Img">Project 1 Photo Filename(s) / URL in BSD</label>
+            <input type="text" id="p1Img" name="p1Img" placeholder="e.g., flood-buoy.jpg, circuit-diagram.png" />
+          </div>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="sub-box">
+          <h3>Project 2</h3>
+          <div class="grid-2">
+            <div class="field">
+              <label for="p2Title">Project 2 Title &amp; Your Role *</label>
+              <input type="text" id="p2Title" name="p2Title" placeholder="e.g., AI Plant Disease Detector App (Full-Stack & ML Developer)" required />
+            </div>
+            <div class="field">
+              <label for="p2Skills">Skills &amp; Tools Involved *</label>
+              <input type="text" id="p2Skills" name="p2Skills" placeholder="e.g., Python, TensorFlow Lite, HTML/CSS/JS, OpenCV" required />
+            </div>
+          </div>
+          <div class="field">
+            <label for="p2Process">How You Built It (Design, Assembly &amp; Testing) *</label>
+            <textarea id="p2Process" name="p2Process" rows="3" placeholder="Step-by-step: how did you collect data, train/build, and test it?" required></textarea>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="p2Challenge">Challenge Faced *</label>
+              <textarea id="p2Challenge" name="p2Challenge" rows="3" placeholder="What technical issue, accuracy drop, or constraint happened?" required></textarea>
+            </div>
+            <div class="field">
+              <label for="p2Solution">How You Solved It &amp; Final Result *</label>
+              <textarea id="p2Solution" name="p2Solution" rows="3" placeholder="How did you solve it, and what was the final performance?" required></textarea>
+            </div>
+          </div>
+          <div class="field">
+            <label for="p2Img">Project 2 Photo Filename(s) / URL in BSD</label>
+            <input type="text" id="p2Img" name="p2Img" placeholder="e.g., plant-ai-ui.png, model-testing.jpg" />
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: Achievements & Contests -->
+      <section class="card">
+        <div class="card-header">
+          <span class="step-num">4</span>
+          <h2>Achievements, Contests &amp; Activities</h2>
+        </div>
+        <p class="section-hint">Add competitions, POSN (สอวน.) camps, hackathons, robotics tournaments, or STEM club leadership roles.</p>
+        <div id="achievementsList" class="dynamic-list"></div>
+        <button type="button" id="addAchievementBtn" class="btn btn-outline">+ Add Another Achievement / Contest</button>
+      </section>
+
+      <!-- Section 5: Technical & Personal Skills -->
+      <section class="card">
+        <div class="card-header">
+          <span class="step-num">5</span>
+          <h2>Technical &amp; Personal Skills</h2>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="skillsProg">Programming &amp; Software</label>
+            <input type="text" id="skillsProg" name="skillsProg" placeholder="e.g., Python, C/C++, HTML, CSS, JavaScript, Git" />
+          </div>
+          <div class="field">
+            <label for="skillsHw">Hardware, CAD &amp; Lab Tools</label>
+            <input type="text" id="skillsHw" name="skillsHw" placeholder="e.g., Arduino, ESP32, SolidWorks, 3D Printing, Soldering" />
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="skillsMath">Math, Science &amp; Analytical</label>
+            <input type="text" id="skillsMath" name="skillsMath" placeholder="e.g., Calculus, Physics Mechanics, Circuit Analysis, Data Plotting" />
+          </div>
+          <div class="field">
+            <label for="skillsSoft">Languages &amp; Soft Skills</label>
+            <input type="text" id="skillsSoft" name="skillsSoft" placeholder="e.g., Thai (Native), English (IELTS 7.0), Team Leadership" />
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 6: Contact Information -->
+      <section class="card">
+        <div class="card-header">
+          <span class="step-num">6</span>
+          <h2>Contact Information &amp; Links</h2>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="email">Email Address *</label>
+            <input type="email" id="email" name="email" placeholder="e.g., nattapong.eng@email.com" required />
+          </div>
+          <div class="field">
+            <label for="phoneLine">Phone Number / Line ID</label>
+            <input type="text" id="phoneLine" name="phoneLine" placeholder="e.g., 081-234-5678 / Line: ton_eng" />
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="demoLink">Project Video Demo / Drive Link (Optional)</label>
+            <input type="text" id="demoLink" name="demoLink" placeholder="e.g., https://youtu.be/your-demo-video" />
+          </div>
+          <div class="field">
+            <label for="githubLink">GitHub / LinkedIn / Social Link (Optional)</label>
+            <input type="text" id="githubLink" name="githubLink" placeholder="e.g., https://github.com/username" />
+          </div>
+        </div>
+      </section>
+    </form>
+
+    <!-- Right Column: Live Generated Prompt & Copy Button -->
+    <aside class="output-column">
+      <div class="sticky-panel">
+        <div class="output-header">
+          <div>
+            <span class="live-dot"></span>
+            <h2>Ready-to-Use BSD AI Prompt</h2>
+          </div>
+          <button type="button" id="copyPromptBtn" class="btn btn-primary">
+            <span id="copyBtnText">Copy Prompt</span>
+          </button>
+        </div>
+        <p class="output-hint">Updates automatically as you type. Click <strong>Copy Prompt</strong>, open BSD's AI assistant, paste it in, and generate your multi-page engineering portfolio!</p>
+        
+        <div class="prompt-box-wrapper">
+          <textarea id="generatedPrompt" readonly aria-label="Generated AI Prompt"></textarea>
+        </div>
+
+        <div class="quick-checklist">
+          <h3>Before You Paste into BSD:</h3>
+          <ul>
+            <li>Upload your headshot, project photos, and certificates into BSD's file manager first.</li>
+            <li>Make sure the image filenames typed in the form match your uploaded BSD files.</li>
+            <li>After BSD generates your site, click every page link (Home, Projects, Achievements, Contact) to test.</li>
+          </ul>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite">Prompt copied to clipboard! Ready to paste into BSD AI.</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
