@@ -80,7 +80,7 @@ function val(id, fallback = "[Not provided]") {
 function buildPrompt() {
   const siteLang = val("siteLang", "English");
   const visualTheme = val("visualTheme", "Clean Navy & White Engineering Blueprint");
-  const extraFeatures = val("extraFeatures", "Responsive navigation bar, interactive skill badges, project image showcase, and Copy Email button");
+  const extraFeaturesInput = document.getElementById("extraFeatures").value.trim();
 
   const fullName = val("fullName", "[Student Full Name]");
   const schoolInfo = val("schoolInfo", "[High School & Program]");
@@ -113,7 +113,8 @@ function buildPrompt() {
       const award = row.querySelector(".ach-award").value.trim() || "[Year / Award]";
       const desc = row.querySelector(".ach-desc").value.trim() || "[What you did & learned]";
       const img = row.querySelector(".ach-img").value.trim();
-      achievementsText += `${index + 1}. ${name} (${award}) — ${desc}${img ? ` [BSD Image: ${img}]` : ""}\n`;
+      achievementsText += `${index + 1}. ${name} (${award}) — ${desc}${img ? ` [BSD Image: ${img}]` : ""}
+`;
     });
   }
 
@@ -124,23 +125,28 @@ function buildPrompt() {
 
   const email = val("email", "[student@email.com]");
   const phoneLine = val("phoneLine", "[Phone / Line ID]");
-  const demoLink = val("demoLink", "");
   const githubLink = val("githubLink", "");
 
-  const prompt = `Act as an expert front-end web developer and university engineering admissions advisor. Build a complete, clean, responsive multi-page Engineering Admissions Portfolio Website using pure HTML5, CSS3, and vanilla JavaScript inside the BSD platform.
+  const featuresInstruction = extraFeaturesInput
+    ? `- Student Requested Extra Features (Follow Strictly): ${extraFeaturesInput}
+- Motion & Polish: Stick strictly to the student's requested extra features above, and add only subtle, non-intrusive hover transitions and page-entry animations that enhance the UI without interfering with those features.`
+    : `- Interactive & Motion Polish: Add subtle, tasteful animations (such as smooth fade-in reveals when entering each page and gentle hover lift/glow effects on project cards, buttons, and skill badges) alongside interactive elements like a one-click "Copy Email" button.`;
+
+  const prompt = `Act as an expert front-end web developer and university engineering admissions advisor. Build a complete, clean, responsive multi-page Engineering Admissions Portfolio Website.
 
 ==================================================
-1. WEBSITE STRUCTURE & DESIGN REQUIREMENTS
+1. WEBSITE STRUCTURE, TONE & DESIGN REQUIREMENTS
 ==================================================
 - Language: ${siteLang}
-- Visual Theme & Aesthetic: ${visualTheme}
+- Visual Style & Color Theme: ${visualTheme}
+- Tone & Visual Personality: The portfolio should look formal and credible for Thai university engineering admissions committees, yet still feel interactive, modern, and fun—incorporating subtle engineering design touches (such as clean grid accents, schematic/blueprint dividers, or technical telemetry-style badges).
+${featuresInstruction}
 - Multi-Page Architecture (with a sticky top navigation bar + mobile hamburger menu linking all 4 pages):
   1) index.html — Home & About Me (Hero banner, student photo, Statement of Purpose, target faculty, quick overview of skills, and featured project preview buttons)
   2) projects.html — Engineering Projects Showcase (Detailed case studies of the 2 featured engineering projects below)
   3) achievements.html — Achievements, Contests & Technical Skills (Structured timeline/cards for contests/camps + categorized technical skill badges)
   4) contact.html — Contact & Links (Direct email with interactive one-click "Copy Email" button, phone/Line ID, external links, and clean contact message form)
-- Extra Requested Features: ${extraFeatures}
-- Image Handling: Use the exact uploaded BSD image filenames/paths listed below so all photos load cleanly inside BSD. Make sure images have clean framing, subtle shadows, and responsive sizing.
+- Image Handling: Use the exact uploaded BSD image filenames/paths listed below so all photos load cleanly. Make sure images have clean framing, subtle shadows, and responsive sizing.
 
 ==================================================
 2. STUDENT PROFILE & STATEMENT OF PURPOSE (HOME / ABOUT ME)
@@ -191,12 +197,11 @@ ${achievementsText.trim()}
 6. CONTACT INFORMATION & EXTERNAL LINKS
 ==================================================
 - Email: ${email}
-- Phone / Line ID: ${phoneLine}${demoLink ? `
-- Project Video / Demo Link: ${demoLink}` : ""}${githubLink ? `
+- Phone / Line ID: ${phoneLine}${githubLink ? `
 - GitHub / LinkedIn / Profile Link: ${githubLink}` : ""}
 
 ==================================================
-CODING RULES
+CONTENT & UX RULES
 ==================================================
 - Use authentic, grounded engineering language based strictly on the facts above (do not invent fake awards or exaggerated claims).
 - Keep the layout scannable for Thai university engineering professors reviewing portfolios in 2–3 minutes.
@@ -234,7 +239,7 @@ addAchievementBtn.addEventListener("click", () => {
 // Fill Sample Engineering Student Data
 fillDemoBtn.addEventListener("click", () => {
   document.getElementById("siteLang").value = "English (for International Engineering Programs)";
-  document.getElementById("visualTheme").value = "Clean Navy & White Engineering Blueprint (professional, crisp, academic)";
+  document.getElementById("visualTheme").value = "Clean Navy & White Engineering Blueprint with subtle circuit-line accents and cyan highlights";
   document.getElementById("extraFeatures").value = "Interactive skill badges, project image showcase, and one-click Copy Email button";
 
   document.getElementById("fullName").value = "Nattapong Srisuk (Ton)";
@@ -293,7 +298,6 @@ fillDemoBtn.addEventListener("click", () => {
 
   document.getElementById("email").value = "nattapong.srisuk@example.com";
   document.getElementById("phoneLine").value = "089-555-0192 / Line: ton_maker";
-  document.getElementById("demoLink").value = "https://youtu.be/flood-buoy-demo";
   document.getElementById("githubLink").value = "https://github.com/ton-engineering";
 
   buildPrompt();
