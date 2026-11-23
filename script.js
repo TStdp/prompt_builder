@@ -132,7 +132,7 @@ function buildPrompt() {
 - Motion & Polish: Stick strictly to the student's requested extra features above, and add only subtle, non-intrusive hover transitions and page-entry animations that enhance the UI without interfering with those features.`
     : `- Interactive & Motion Polish: Add subtle, tasteful animations (such as smooth fade-in reveals when entering each page and gentle hover lift/glow effects on project cards, buttons, and skill badges) alongside interactive elements like a one-click "Copy Email" button.`;
 
-  const prompt = `Act as an expert front-end web developer and university engineering admissions advisor. Build a complete, clean, responsive multi-page Engineering Admissions Portfolio Website.
+  const prompt = `Build a complete, clean, responsive multi-page Engineering Admissions Portfolio Website.
 
 ==================================================
 1. WEBSITE STRUCTURE, TONE & DESIGN REQUIREMENTS
