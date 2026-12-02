@@ -306,12 +306,12 @@ ${profileSectionBlock}
 ${projectsOrAboutSectionBlock}
 
 ==================================================
-4. ACHIEVEMENTS, CONTESTS & ACTIVITIES
+4. ACHIEVEMENTS, CONTESTS & ACTIVITIES (ACHIEVEMENT PAGE — achievements.html)
 ==================================================
 ${achievementsText.trim()}
 
 ==================================================
-5. TECHNICAL & PERSONAL SKILLS
+5. TECHNICAL & PERSONAL SKILLS (ACHIEVEMENT PAGE — achievements.html)
 ==================================================
 - Programming & Software: ${skillsProg}
 - Hardware, CAD & Lab Tools: ${skillsHw}
@@ -319,7 +319,7 @@ ${achievementsText.trim()}
 - Languages & Soft Skills: ${skillsSoft}
 
 ==================================================
-6. CONTACT INFORMATION & EXTERNAL LINKS
+6. CONTACT INFORMATION & EXTERNAL LINKS (CONTACT PAGE — contact.html)
 ==================================================
 - Email: ${email}
 - Phone / Line ID: ${phoneLine}${githubLink ? `
