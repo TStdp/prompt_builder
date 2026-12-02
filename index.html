@@ -87,79 +87,15 @@
         </div>
       </section>
 
-      <!-- Section 3: Featured Projects (2 Projects Only) -->
+      <!-- Section 3: Featured Projects (0 to 2 Projects) -->
       <section class="card">
         <div class="card-header">
           <span class="step-num">3</span>
-          <h2>Featured Engineering Projects (2 Projects Only)</h2>
+          <h2>Featured Engineering Projects (0 to 2 Projects)</h2>
         </div>
-        <p class="section-hint">Focus on depth: explain how you built each project, what technical challenge broke or slowed you down, and how you engineered the solution.</p>
-
-        <!-- Project 1 -->
-        <div class="sub-box">
-          <h3>Project 1</h3>
-          <div class="grid-2">
-            <div class="field">
-              <label for="p1Title">Project 1 Title &amp; Your Role *</label>
-              <input type="text" id="p1Title" name="p1Title" placeholder="e.g., Smart Flood Early-Warning Buoy (Team Lead & Embedded Coder)" required />
-            </div>
-            <div class="field">
-              <label for="p1Skills">Skills &amp; Tools Involved *</label>
-              <input type="text" id="p1Skills" name="p1Skills" placeholder="e.g., C++, ESP32, Ultrasonic Sensor, LoRa, Fusion 360" required />
-            </div>
-          </div>
-          <div class="field">
-            <label for="p1Process">How You Built It (Design, Assembly &amp; Testing) *</label>
-            <textarea id="p1Process" name="p1Process" rows="3" placeholder="Step-by-step: how did you design, wire, code, and test it?" required></textarea>
-          </div>
-          <div class="grid-2">
-            <div class="field">
-              <label for="p1Challenge">Challenge Faced *</label>
-              <textarea id="p1Challenge" name="p1Challenge" rows="3" placeholder="What technical bug, hardware limit, or sensor noise did you face?" required></textarea>
-            </div>
-            <div class="field">
-              <label for="p1Solution">How You Solved It &amp; Final Result *</label>
-              <textarea id="p1Solution" name="p1Solution" rows="3" placeholder="What fix did you engineer, and what measurable outcome did you get?" required></textarea>
-            </div>
-          </div>
-          <div class="field">
-            <label for="p1Img">Project 1 Photo Filename(s) / URL in BSD</label>
-            <input type="text" id="p1Img" name="p1Img" placeholder="e.g., flood-buoy.jpg, circuit-diagram.png" />
-          </div>
-        </div>
-
-        <!-- Project 2 -->
-        <div class="sub-box">
-          <h3>Project 2</h3>
-          <div class="grid-2">
-            <div class="field">
-              <label for="p2Title">Project 2 Title &amp; Your Role *</label>
-              <input type="text" id="p2Title" name="p2Title" placeholder="e.g., AI Plant Disease Detector App (Full-Stack & ML Developer)" required />
-            </div>
-            <div class="field">
-              <label for="p2Skills">Skills &amp; Tools Involved *</label>
-              <input type="text" id="p2Skills" name="p2Skills" placeholder="e.g., Python, TensorFlow Lite, HTML/CSS/JS, OpenCV" required />
-            </div>
-          </div>
-          <div class="field">
-            <label for="p2Process">How You Built It (Design, Assembly &amp; Testing) *</label>
-            <textarea id="p2Process" name="p2Process" rows="3" placeholder="Step-by-step: how did you collect data, train/build, and test it?" required></textarea>
-          </div>
-          <div class="grid-2">
-            <div class="field">
-              <label for="p2Challenge">Challenge Faced *</label>
-              <textarea id="p2Challenge" name="p2Challenge" rows="3" placeholder="What technical issue, accuracy drop, or constraint happened?" required></textarea>
-            </div>
-            <div class="field">
-              <label for="p2Solution">How You Solved It &amp; Final Result *</label>
-              <textarea id="p2Solution" name="p2Solution" rows="3" placeholder="How did you solve it, and what was the final performance?" required></textarea>
-            </div>
-          </div>
-          <div class="field">
-            <label for="p2Img">Project 2 Photo Filename(s) / URL in BSD</label>
-            <input type="text" id="p2Img" name="p2Img" placeholder="e.g., plant-ai-ui.png, model-testing.jpg" />
-          </div>
-        </div>
+        <p class="section-hint">Add up to 2 projects. If you don't have any projects yet, remove all project boxes—your prompt will automatically turn the Projects page into a dedicated <strong>About Me</strong> page featuring your Statement of Purpose!</p>
+        <div id="projectsList" class="dynamic-list"></div>
+        <button type="button" id="addProjectBtn" class="btn btn-outline">+ Add Engineering Project (Max 2)</button>
       </section>
 
       <!-- Section 4: Achievements & Contests -->
@@ -247,7 +183,7 @@
           <ul>
             <li>Upload your headshot, project photos, and certificates into BSD's file manager first.</li>
             <li>Make sure the image filenames typed in the form match your uploaded BSD files.</li>
-            <li>After BSD generates your site, click every page link (Home, Projects, Achievements, Contact) to test.</li>
+            <li>After BSD generates your site, click every page link to test.</li>
           </ul>
         </div>
       </div>

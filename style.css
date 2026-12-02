@@ -143,17 +143,29 @@ body {
   border-left: 4px solid var(--primary);
   border-radius: 8px;
   padding: 16px;
-  margin-bottom: 16px;
+  position: relative;
 }
 
-.sub-box:last-child {
-  margin-bottom: 0;
+.sub-box-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
 }
 
-.sub-box h3 {
+.sub-box-top h3 {
   font-size: 1rem;
   color: var(--primary);
-  margin-bottom: 12px;
+  margin: 0;
+}
+
+.empty-projects-note {
+  background: var(--accent-bg);
+  border: 1px dashed #93c5fd;
+  color: #1e3a8a;
+  font-size: 0.88rem;
+  padding: 12px 14px;
+  border-radius: 8px;
 }
 
 /* Form Elements */
@@ -206,7 +218,7 @@ textarea {
   resize: vertical;
 }
 
-/* Dynamic Achievement Rows */
+/* Dynamic Rows */
 .dynamic-list {
   display: flex;
   flex-direction: column;
@@ -264,6 +276,11 @@ textarea {
   transition: all 0.15s ease;
 }
 
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
 .btn-primary {
   background: var(--primary);
   color: #ffffff;
@@ -304,7 +321,7 @@ textarea {
   width: 100%;
 }
 
-.btn-outline:hover {
+.btn-outline:hover:not(:disabled) {
   background: #dbeafe;
 }
 
