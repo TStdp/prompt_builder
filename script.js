@@ -34,7 +34,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const projCount = projectBoxes.length;
     const ideaCount = ideaBoxes.length;
 
-    // Manage empty state notes
     const existingProjNote = projectsList.querySelector(".empty-projects-note");
     if (projCount === 0 && !existingProjNote) {
       const note = document.createElement("div");
@@ -51,7 +50,6 @@ document.addEventListener("DOMContentLoaded", () => {
       existingProjNote.remove();
     }
 
-    // Renumber projects & ideas
     projectBoxes.forEach((box, idx) => {
       box.querySelector(".project-heading").textContent = `Completed Project ${idx + 1}`;
     });
@@ -59,7 +57,6 @@ document.addEventListener("DOMContentLoaded", () => {
       box.querySelector(".idea-heading").textContent = `Project Idea ${idx + 1}`;
     });
 
-    // Update buttons
     addProjectBtn.disabled = projCount >= MAX_PROJECTS;
     addProjectBtn.textContent = projCount >= MAX_PROJECTS
       ? "Maximum 2 Completed Projects Reached"
@@ -70,7 +67,6 @@ document.addEventListener("DOMContentLoaded", () => {
       ? "Maximum 2 Project Ideas Reached"
       : `+ Add Engineering Project Idea (${ideaCount}/${MAX_IDEAS})`;
 
-    // Update mode badge in right panel
     if (pageModeBadge) {
       if (projCount === 0 && ideaCount === 0) {
         pageModeBadge.textContent = "4 Pages: About Me Mode";
@@ -329,10 +325,8 @@ document.addEventListener("DOMContentLoaded", () => {
         const eName = box.querySelector(".ext-name").value.trim() || `[Extracurricular Activity ${idx + 1}]`;
         const eDesc = box.querySelector(".ext-desc").value.trim() || "[What you did and learned]";
         const eImg = box.querySelector(".ext-img").value.trim();
-        extracurricularText += `- Activity ${idx + 1}: ${eName}
-  - Takeaways & Skills Built: ${eDesc}${eImg ? `
-  - BSD Photo: ${eImg}` : ""}
-`;
+        const photoLine = eImg ? `\n  - BSD Photo: ${eImg}` : "";
+        extracurricularText += `- Activity ${idx + 1}: ${eName}\n  - Takeaways & Skills Built: ${eDesc}${photoLine}\n`;
       });
     }
 
@@ -384,9 +378,7 @@ document.addEventListener("DOMContentLoaded", () => {
 - How It Was Built: ${pProcess}
 - Challenge Faced: ${pChallenge}
 - How I Solved It & Final Result: ${pSolution}
-- Project ${num} BSD Image(s): ${pImg}
-
-`;
+- Project ${num} BSD Image(s): ${pImg}\n\n`;
         });
 
         const title3 = projectBoxes.length === 1
@@ -411,16 +403,14 @@ ${projectsDetails.trim()}`);
           const iHow = box.querySelector(".idea-how").value.trim() || `[How I plan to build and test it]`;
           const iResult = box.querySelector(".idea-result").value.trim() || `[Expected result and impact]`;
           const iImg = box.querySelector(".idea-img").value.trim();
+          const sketchLine = iImg ? `\n- Concept Sketch / Diagram BSD Image: ${iImg}` : "";
 
           ideasDetails += `--- PROJECT IDEA ${num} (PROPOSED / FUTURE BUILD) ---
 - Project Idea Title: ${iTitle}
 - Planned Tools & Technologies: ${iTools}
 - What the Project Is & Problem Solved: ${iWhat}
 - How I Plan to Build & Test It: ${iHow}
-- Expected Result & Impact: ${iResult}${iImg ? `
-- Concept Sketch / Diagram BSD Image: ${iImg}` : ""}
-
-`;
+- Expected Result & Impact: ${iResult}${sketchLine}\n\n`;
         });
 
         const title3a = ideaBoxes.length === 1
@@ -444,9 +434,7 @@ Include a dedicated "Extracurricular Activities & Well-Rounded Life" section at 
 ${extracurricularText.trim()}`);
       }
 
-      mainShowcaseBlock = section3Parts.join("
-
-");
+      mainShowcaseBlock = section3Parts.join("\n\n");
       navLinksList = "index.html, projects.html, achievements.html, and contact.html";
     } else {
       const extraNote = hasExtracurriculars
@@ -476,9 +464,7 @@ Present the student's background, academic readiness, and engineering motivation
 "${statement}"`;
 
       if (hasExtracurriculars) {
-        mainShowcaseBlock += `
-
-==================================================
+        mainShowcaseBlock += `\n\n==================================================
 3.a EXTRACURRICULAR ACTIVITIES & HOBBIES (ON about.html)
 ==================================================
 Include a dedicated "Extracurricular Activities & Hobbies" section on about.html showcasing the student's non-academic activities:
@@ -499,8 +485,8 @@ ${extracurricularText.trim()}`;
         const award = row.querySelector(".ach-award").value.trim() || "[Year / Award]";
         const desc = row.querySelector(".ach-desc").value.trim() || "[What you did & learned]";
         const img = row.querySelector(".ach-img").value.trim();
-        achievementsText += `${index + 1}. ${name} (${award}) — ${desc}${img ? ` [BSD Image: ${img}]` : ""}
-`;
+        const imgSuffix = img ? ` [BSD Image: ${img}]` : "";
+        achievementsText += `${index + 1}. ${name} (${award}) — ${desc}${imgSuffix}\n`;
       });
     }
 
@@ -512,10 +498,10 @@ ${extracurricularText.trim()}`;
     const email = val("email", "[student@email.com]");
     const phoneLine = val("phoneLine", "[Phone / Line ID]");
     const githubLink = val("githubLink", "");
+    const githubRow = githubLink ? `\n- GitHub / LinkedIn / Profile Link: ${githubLink}` : "";
 
     const featuresInstruction = extraFeaturesInput
-      ? `- Student Requested Extra Features (Follow Strictly): ${extraFeaturesInput}
-- Motion & Polish: Stick strictly to the student's requested extra features above, and add only subtle, non-intrusive hover transitions and page-entry animations that enhance the UI without interfering with those features.`
+      ? `- Student Requested Extra Features (Follow Strictly): ${extraFeaturesInput}\n- Motion & Polish: Stick strictly to the student's requested extra features above, and add only subtle, non-intrusive hover transitions and page-entry animations that enhance the UI without interfering with those features.`
       : `- Interactive & Motion Polish: Add subtle, tasteful animations (such as smooth fade-in reveals when entering each page and gentle hover lift/glow effects on cards, buttons, and skill badges) alongside interactive elements like a one-click "Copy Email" button.`;
 
     const prompt = `Act as an expert front-end web developer and university engineering admissions advisor. Build a complete, clean, responsive multi-page Engineering Admissions Portfolio Website.
@@ -551,8 +537,7 @@ ${achievementsText.trim()}
 6. CONTACT INFORMATION & EXTERNAL LINKS
 ==================================================
 - Email: ${email}
-- Phone / Line ID: ${phoneLine}${githubLink ? `
-- GitHub / LinkedIn / Profile Link: ${githubLink}` : ""}
+- Phone / Line ID: ${phoneLine}${githubRow}
 
 ==================================================
 CONTENT & UX RULES
@@ -564,7 +549,6 @@ CONTENT & UX RULES
     promptOutput.value = prompt;
   }
 
-  // Copy Prompt to Clipboard
   copyPromptBtn.addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText(promptOutput.value);
@@ -584,7 +568,6 @@ CONTENT & UX RULES
     }, 2400);
   });
 
-  // Add Buttons
   addProjectBtn.addEventListener("click", () => {
     createProjectRow();
     buildPrompt();
@@ -605,7 +588,6 @@ CONTENT & UX RULES
     buildPrompt();
   });
 
-  // Fill Sample Engineering Student Data
   fillDemoBtn.addEventListener("click", () => {
     document.getElementById("siteLang").value = "English (for International Engineering Programs)";
     document.getElementById("visualTheme").value = "Clean Navy & White Engineering Blueprint with subtle circuit-line accents and cyan highlights";
@@ -674,7 +656,6 @@ CONTENT & UX RULES
     buildPrompt();
   });
 
-  // Clear Form
   clearFormBtn.addEventListener("click", () => {
     form.reset();
     projectsList.innerHTML = "";
@@ -689,13 +670,11 @@ CONTENT & UX RULES
     buildPrompt();
   });
 
-  // Attach live listeners to all static inputs
   form.querySelectorAll("input, select, textarea").forEach((el) => {
     el.addEventListener("input", buildPrompt);
     el.addEventListener("change", buildPrompt);
   });
 
-  // Initialize default rows
   createProjectRow();
   achievementsList.innerHTML = "";
   createAchievementRow();
