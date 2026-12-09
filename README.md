@@ -3,13 +3,10 @@
 A lightweight, zero-dependency **HTML, CSS, and JavaScript** web app for workshop students to enter their engineering portfolio details and generate a ready-to-copy AI prompt for the **BSD platform**.
 
 ## Features
-- **Flexible Project Count (0 to 2 Projects):** Students can add or remove engineering project sections (minimum 0, maximum 2). If 0 projects are added, the generated prompt automatically turns the Projects page into a dedicated **About Me (`about.html`)** page featuring the student's Statement of Purpose.
-- **Live Prompt Assembly & One-Click Copy:** Updates in real time as students type and copies directly to the clipboard.
-
-## Files Included
-- `index.html` — Structured student portfolio input form + live prompt preview panel with a one-click **Copy Prompt** button.
-- `style.css` — Clean, responsive 2-column engineering blueprint UI.
-- `script.js` — Dynamic project (0–2) and achievement rows, conditional prompt structure, **Fill Sample Data** demo button, and clipboard copy functionality.
+- **Section 3 — Completed Engineering Projects (0 to 2):** Add up to 2 completed builds with tools, build process, technical challenge, and measurable result.
+- **Section 3.a — Engineering Project Ideas (0 to 2):** Students without completed projects (or those wanting to showcase future university projects) can add up to 2 project ideas explaining what the project is, how they plan to build it, and the expected result.
+- **Automatic Fallback to `about.html`:** If both Completed Projects (3) and Project Ideas (3.a) are empty (0 total), the generated prompt replaces `projects.html` with **`about.html`** and places the student's Statement of Purpose on that page.
+- **Section 7 — Optional Extracurricular Activities & Hobbies:** Students can add non-academic activities (sports, music, volunteering, clubs) with an optional BSD photo, which is automatically included on the Projects page (`projects.html`, or `about.html` if 0 projects/ideas).
 
 ## How to Deploy to GitHub & Vercel
 1. Unzip this folder so `index.html`, `style.css`, `script.js`, and `README.md` are at the root level.

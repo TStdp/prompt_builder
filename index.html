@@ -83,19 +83,30 @@
         </div>
         <div class="field">
           <label for="statement">Statement of Purpose (Why Engineering? What drives you?) *</label>
-          <textarea id="statement" name="statement" rows="4" placeholder="Write 3–5 sentences about what sparked your interest in engineering, your hands-on experience, and what you hope to build or research in university." required></textarea>
+          <textarea id="statement" name="statement" rows="4" placeholder="Write at least 80 words explaining what sparked your interest in engineering, how you explored it, and what you want to build at university." required></textarea>
         </div>
       </section>
 
-      <!-- Section 3: Featured Projects (0 to 2 Projects) -->
+      <!-- Section 3: Featured Completed Projects (0 to 2 Projects) -->
       <section class="card">
         <div class="card-header">
           <span class="step-num">3</span>
-          <h2>Featured Engineering Projects (0 to 2 Projects)</h2>
+          <h2>Featured Engineering Projects (0 to 2 Completed Projects)</h2>
         </div>
-        <p class="section-hint">Add up to 2 projects. If you don't have any projects yet, remove all project boxes—your prompt will automatically turn the Projects page into a dedicated <strong>About Me</strong> page featuring your Statement of Purpose!</p>
+        <p class="section-hint">Add up to 2 completed projects you have already built. If you don't have completed projects yet, remove these boxes and add Project Ideas in 3.a below—or leave both empty to turn the Projects page into a dedicated <strong>About Me</strong> page.</p>
         <div id="projectsList" class="dynamic-list"></div>
-        <button type="button" id="addProjectBtn" class="btn btn-outline">+ Add Engineering Project (Max 2)</button>
+        <button type="button" id="addProjectBtn" class="btn btn-outline">+ Add Completed Engineering Project (0/2)</button>
+      </section>
+
+      <!-- Section 3.a: Project Ideas / Future Projects (0 to 2 Ideas) -->
+      <section class="card">
+        <div class="card-header">
+          <span class="step-num">3.a</span>
+          <h2>Engineering Project Ideas / Future Builds (0 to 2 Ideas)</h2>
+        </div>
+        <p class="section-hint">Have a project concept you plan to build in university or are currently designing? Add up to 2 project ideas here (you can use both Section 3 and 3.a, only one of them, or neither).</p>
+        <div id="projectIdeasList" class="dynamic-list"></div>
+        <button type="button" id="addProjectIdeaBtn" class="btn btn-outline">+ Add Engineering Project Idea (0/2)</button>
       </section>
 
       <!-- Section 4: Achievements & Contests -->
@@ -158,6 +169,17 @@
           <input type="text" id="githubLink" name="githubLink" placeholder="e.g., https://github.com/username" />
         </div>
       </section>
+
+      <!-- Section 7: Extracurricular Activities & Hobbies (Optional) -->
+      <section class="card">
+        <div class="card-header">
+          <span class="step-num">7</span>
+          <h2>Extracurricular Activities &amp; Hobbies (Optional)</h2>
+        </div>
+        <p class="section-hint">Optional: Add non-academic activities (such as sports, music, volunteering, or school clubs) with an optional action photo. If added, these will be featured on your Projects / About page.</p>
+        <div id="extracurricularList" class="dynamic-list"></div>
+        <button type="button" id="addExtracurricularBtn" class="btn btn-outline">+ Add Extracurricular Activity / Hobby</button>
+      </section>
     </form>
 
     <!-- Right Column: Live Generated Prompt & Copy Button -->
@@ -181,7 +203,7 @@
         <div class="quick-checklist">
           <h3>Before You Paste into BSD:</h3>
           <ul>
-            <li>Upload your headshot, project photos, and certificates into BSD's file manager first.</li>
+            <li>Upload your headshot, project photos, certificates, and activity photos into BSD's file manager first.</li>
             <li>Make sure the image filenames typed in the form match your uploaded BSD files.</li>
             <li>After BSD generates your site, click every page link to test.</li>
           </ul>

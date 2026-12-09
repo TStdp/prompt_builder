@@ -2,8 +2,12 @@ const form = document.getElementById("portfolioForm");
 const promptOutput = document.getElementById("generatedPrompt");
 const projectsList = document.getElementById("projectsList");
 const addProjectBtn = document.getElementById("addProjectBtn");
+const projectIdeasList = document.getElementById("projectIdeasList");
+const addProjectIdeaBtn = document.getElementById("addProjectIdeaBtn");
 const achievementsList = document.getElementById("achievementsList");
 const addAchievementBtn = document.getElementById("addAchievementBtn");
+const extracurricularList = document.getElementById("extracurricularList");
+const addExtracurricularBtn = document.getElementById("addExtracurricularBtn");
 const copyPromptBtn = document.getElementById("copyPromptBtn");
 const copyBtnText = document.getElementById("copyBtnText");
 const fillDemoBtn = document.getElementById("fillDemoBtn");
@@ -11,6 +15,7 @@ const clearFormBtn = document.getElementById("clearFormBtn");
 const toast = document.getElementById("toast");
 
 const MAX_PROJECTS = 2;
+const MAX_IDEAS = 2;
 let achievementCount = 0;
 
 function escapeHtml(str) {
@@ -23,29 +28,45 @@ function escapeHtml(str) {
 
 function updateProjectUIState() {
   const projectBoxes = projectsList.querySelectorAll(".project-item");
-  const count = projectBoxes.length;
+  const ideaBoxes = projectIdeasList.querySelectorAll(".idea-item");
+  const projCount = projectBoxes.length;
+  const ideaCount = ideaBoxes.length;
 
-  // Remove empty state note if projects exist
-  const existingNote = projectsList.querySelector(".empty-projects-note");
-  if (count === 0 && !existingNote) {
+  // Manage empty state notes
+  const existingProjNote = projectsList.querySelector(".empty-projects-note");
+  if (projCount === 0 && !existingProjNote) {
     const note = document.createElement("div");
     note.className = "empty-projects-note";
-    note.textContent = "0 projects selected — Your prompt will replace projects.html with about.html (a dedicated About Me & Statement of Purpose page).";
+    note.textContent = ideaCount === 0
+      ? "0 completed projects and 0 project ideas selected — Your prompt will replace projects.html with about.html (a dedicated About Me & Statement of Purpose page)."
+      : "0 completed projects selected — Your projects.html page will showcase your Project Ideas from Section 3.a below.";
     projectsList.appendChild(note);
-  } else if (count > 0 && existingNote) {
-    existingNote.remove();
+  } else if (projCount === 0 && existingProjNote) {
+    existingProjNote.textContent = ideaCount === 0
+      ? "0 completed projects and 0 project ideas selected — Your prompt will replace projects.html with about.html (a dedicated About Me & Statement of Purpose page)."
+      : "0 completed projects selected — Your projects.html page will showcase your Project Ideas from Section 3.a below.";
+  } else if (projCount > 0 && existingProjNote) {
+    existingProjNote.remove();
   }
 
-  // Renumber projects
+  // Renumber projects & ideas
   projectBoxes.forEach((box, idx) => {
-    box.querySelector(".project-heading").textContent = `Project ${idx + 1}`;
+    box.querySelector(".project-heading").textContent = `Completed Project ${idx + 1}`;
+  });
+  ideaBoxes.forEach((box, idx) => {
+    box.querySelector(".idea-heading").textContent = `Project Idea ${idx + 1}`;
   });
 
-  // Update Add Project button state
-  addProjectBtn.disabled = count >= MAX_PROJECTS;
-  addProjectBtn.textContent = count >= MAX_PROJECTS
-    ? "Maximum 2 Projects Reached"
-    : `+ Add Engineering Project (${count}/${MAX_PROJECTS})`;
+  // Update buttons
+  addProjectBtn.disabled = projCount >= MAX_PROJECTS;
+  addProjectBtn.textContent = projCount >= MAX_PROJECTS
+    ? "Maximum 2 Completed Projects Reached"
+    : `+ Add Completed Engineering Project (${projCount}/${MAX_PROJECTS})`;
+
+  addProjectIdeaBtn.disabled = ideaCount >= MAX_IDEAS;
+  addProjectIdeaBtn.textContent = ideaCount >= MAX_IDEAS
+    ? "Maximum 2 Project Ideas Reached"
+    : `+ Add Engineering Project Idea (${ideaCount}/${MAX_IDEAS})`;
 }
 
 function createProjectRow(data = {}) {
@@ -56,7 +77,7 @@ function createProjectRow(data = {}) {
   box.className = "sub-box project-item";
   box.innerHTML = `
     <div class="sub-box-top">
-      <h3 class="project-heading">Project ${currentCount + 1}</h3>
+      <h3 class="project-heading">Completed Project ${currentCount + 1}</h3>
       <button type="button" class="remove-btn">Remove Project</button>
     </div>
     <div class="grid-2">
@@ -100,6 +121,61 @@ function createProjectRow(data = {}) {
   });
 
   projectsList.appendChild(box);
+  updateProjectUIState();
+}
+
+function createProjectIdeaRow(data = {}) {
+  const currentCount = projectIdeasList.querySelectorAll(".idea-item").length;
+  if (currentCount >= MAX_IDEAS) return;
+
+  const box = document.createElement("div");
+  box.className = "sub-box idea-box idea-item";
+  box.innerHTML = `
+    <div class="sub-box-top">
+      <h3 class="idea-heading">Project Idea ${currentCount + 1}</h3>
+      <button type="button" class="remove-btn">Remove Idea</button>
+    </div>
+    <div class="grid-2">
+      <div class="field">
+        <label>Project Idea Title *</label>
+        <input type="text" class="idea-title" placeholder="e.g., AI-Assisted Traffic Light Optimizer for School Zones" value="${escapeHtml(data.title || "")}" />
+      </div>
+      <div class="field">
+        <label>Planned Tools, Sensors &amp; Technologies</label>
+        <input type="text" class="idea-tools" placeholder="e.g., Python, OpenCV, Raspberry Pi, SUMO Traffic Simulator" value="${escapeHtml(data.tools || "")}" />
+      </div>
+    </div>
+    <div class="field">
+      <label>What the Project Is &amp; Problem It Solves *</label>
+      <textarea class="idea-what" rows="2" placeholder="Describe the problem you noticed and what your proposed system/prototype will do.">${escapeHtml(data.what || "")}</textarea>
+    </div>
+    <div class="grid-2">
+      <div class="field">
+        <label>How You Plan to Build &amp; Test It *</label>
+        <textarea class="idea-how" rows="3" placeholder="Explain your planned engineering steps, components, or simulation/testing method.">${escapeHtml(data.how || "")}</textarea>
+      </div>
+      <div class="field">
+        <label>Expected Result &amp; Impact *</label>
+        <textarea class="idea-result" rows="3" placeholder="What measurable result or improvement do you expect once built?">${escapeHtml(data.result || "")}</textarea>
+      </div>
+    </div>
+    <div class="field">
+      <label>Concept Sketch / Diagram Filename in BSD (Optional)</label>
+      <input type="text" class="idea-img" placeholder="e.g., traffic-idea-sketch.png" value="${escapeHtml(data.img || "")}" />
+    </div>
+  `;
+
+  box.querySelector(".remove-btn").addEventListener("click", () => {
+    box.remove();
+    updateProjectUIState();
+    buildPrompt();
+  });
+
+  box.querySelectorAll("input, textarea").forEach((el) => {
+    el.addEventListener("input", buildPrompt);
+  });
+
+  projectIdeasList.appendChild(box);
   updateProjectUIState();
 }
 
@@ -155,6 +231,52 @@ function renumberAchievements() {
   });
 }
 
+function createExtracurricularRow(data = {}) {
+  const currentCount = extracurricularList.querySelectorAll(".extra-item").length;
+  const box = document.createElement("div");
+  box.className = "sub-box extra-box extra-item";
+  box.innerHTML = `
+    <div class="sub-box-top">
+      <h3 class="extra-heading">Extracurricular Activity #${currentCount + 1}</h3>
+      <button type="button" class="remove-btn">Remove</button>
+    </div>
+    <div class="grid-2">
+      <div class="field">
+        <label>Activity / Sport / Club &amp; Your Role</label>
+        <input type="text" class="ext-name" placeholder="e.g., School Basketball Team Captain (2024–2025)" value="${escapeHtml(data.name || "")}" />
+      </div>
+      <div class="field">
+        <label>Activity Photo Filename in BSD (Optional)</label>
+        <input type="text" class="ext-img" placeholder="e.g., basketball-team.jpg" value="${escapeHtml(data.img || "")}" />
+      </div>
+    </div>
+    <div class="field">
+      <label>What You Learned (Teamwork, Discipline, Leadership)</label>
+      <textarea class="ext-desc" rows="2" placeholder="e.g., Practiced 4 days a week, coordinated team plays under pressure, and balanced varsity training with STEM studies.">${escapeHtml(data.desc || "")}</textarea>
+    </div>
+  `;
+
+  box.querySelector(".remove-btn").addEventListener("click", () => {
+    box.remove();
+    renumberExtracurriculars();
+    buildPrompt();
+  });
+
+  box.querySelectorAll("input, textarea").forEach((el) => {
+    el.addEventListener("input", buildPrompt);
+  });
+
+  extracurricularList.appendChild(box);
+  renumberExtracurriculars();
+}
+
+function renumberExtracurriculars() {
+  const items = extracurricularList.querySelectorAll(".extra-item");
+  items.forEach((item, idx) => {
+    item.querySelector(".extra-heading").textContent = `Extracurricular Activity #${idx + 1}`;
+  });
+}
+
 function val(id, fallback = "[Not provided]") {
   const el = document.getElementById(id);
   if (!el) return fallback;
@@ -175,18 +297,49 @@ function buildPrompt() {
   const statement = val("statement", "[Student Statement of Purpose]");
 
   const projectBoxes = projectsList.querySelectorAll(".project-item");
-  const hasProjects = projectBoxes.length > 0;
+  const ideaBoxes = projectIdeasList.querySelectorAll(".idea-item");
+  const extraBoxes = extracurricularList.querySelectorAll(".extra-item");
+
+  const hasCompletedProjects = projectBoxes.length > 0;
+  const hasProjectIdeas = ideaBoxes.length > 0;
+  const hasAnyProjectsOrIdeas = hasCompletedProjects || hasProjectIdeas;
+  const hasExtracurriculars = extraBoxes.length > 0;
 
   let architectureBlock = "";
   let profileSectionBlock = "";
-  let projectsOrAboutSectionBlock = "";
+  let mainShowcaseBlock = "";
   let navLinksList = "";
 
-  if (hasProjects) {
-    const countLabel = projectBoxes.length === 1 ? "1 featured engineering project" : `${projectBoxes.length} featured engineering projects`;
+  // Build extracurricular text if present
+  let extracurricularText = "";
+  if (hasExtracurriculars) {
+    extraBoxes.forEach((box, idx) => {
+      const eName = box.querySelector(".ext-name").value.trim() || `[Extracurricular Activity ${idx + 1}]`;
+      const eDesc = box.querySelector(".ext-desc").value.trim() || "[What you did and learned]";
+      const eImg = box.querySelector(".ext-img").value.trim();
+      extracurricularText += `- Activity ${idx + 1}: ${eName}
+  - Takeaways & Skills Built: ${eDesc}${eImg ? `
+  - BSD Photo: ${eImg}` : ""}
+`;
+    });
+  }
+
+  if (hasAnyProjectsOrIdeas) {
+    // Page 2 stays projects.html
+    let page2DescParts = [];
+    if (hasCompletedProjects) {
+      page2DescParts.push(`${projectBoxes.length} completed engineering project${projectBoxes.length > 1 ? "s" : ""}`);
+    }
+    if (hasProjectIdeas) {
+      page2DescParts.push(`${ideaBoxes.length} engineering project idea${ideaBoxes.length > 1 ? "s" : ""}`);
+    }
+    if (hasExtracurriculars) {
+      page2DescParts.push("an Extracurricular Activities & Hobbies section");
+    }
+
     architectureBlock = `- Multi-Page Architecture (with a sticky top navigation bar + mobile hamburger menu linking all 4 pages):
   1) index.html — Home & About Me (Hero banner, student photo, Statement of Purpose, target faculty, quick overview of skills, and featured project preview buttons)
-  2) projects.html — Engineering Projects Showcase (Detailed case studies of the ${countLabel} below)
+  2) projects.html — Engineering Projects Showcase (Features ${page2DescParts.join(" + ")} below)
   3) achievements.html — Achievements, Contests & Technical Skills (Structured timeline/cards for contests/camps + categorized technical skill badges)
   4) contact.html — Contact & Links (Direct email with interactive one-click "Copy Email" button, phone/Line ID, external links, and clean contact message form)`;
 
@@ -201,17 +354,20 @@ function buildPrompt() {
 - Statement of Purpose:
 "${statement}"`;
 
-    let projectsDetails = "";
-    projectBoxes.forEach((box, idx) => {
-      const num = idx + 1;
-      const pTitle = box.querySelector(".proj-title").value.trim() || `[Project ${num} Title & Role]`;
-      const pSkills = box.querySelector(".proj-skills").value.trim() || `[Project ${num} Skills & Tools]`;
-      const pProcess = box.querySelector(".proj-process").value.trim() || `[How Project ${num} was built and tested]`;
-      const pChallenge = box.querySelector(".proj-challenge").value.trim() || `[Technical challenge faced in Project ${num}]`;
-      const pSolution = box.querySelector(".proj-solution").value.trim() || `[How the problem was solved and final result]`;
-      const pImg = box.querySelector(".proj-img").value.trim() || `project${num}.jpg`;
+    let section3Parts = [];
 
-      projectsDetails += `--- PROJECT ${num} ---
+    if (hasCompletedProjects) {
+      let projectsDetails = "";
+      projectBoxes.forEach((box, idx) => {
+        const num = idx + 1;
+        const pTitle = box.querySelector(".proj-title").value.trim() || `[Project ${num} Title & Role]`;
+        const pSkills = box.querySelector(".proj-skills").value.trim() || `[Project ${num} Skills & Tools]`;
+        const pProcess = box.querySelector(".proj-process").value.trim() || `[How Project ${num} was built and tested]`;
+        const pChallenge = box.querySelector(".proj-challenge").value.trim() || `[Technical challenge faced in Project ${num}]`;
+        const pSolution = box.querySelector(".proj-solution").value.trim() || `[How the problem was solved and final result]`;
+        const pImg = box.querySelector(".proj-img").value.trim() || `project${num}.jpg`;
+
+        projectsDetails += `--- COMPLETED PROJECT ${num} ---
 - Title & Role: ${pTitle}
 - Skills & Tools Involved: ${pSkills}
 - How It Was Built: ${pProcess}
@@ -220,24 +376,76 @@ function buildPrompt() {
 - Project ${num} BSD Image(s): ${pImg}
 
 `;
-    });
+      });
 
-    const sectionTitle = projectBoxes.length === 1
-      ? "3. FEATURED ENGINEERING PROJECT (1 PROJECT)"
-      : `3. FEATURED ENGINEERING PROJECTS (${projectBoxes.length} PROJECTS)`;
+      const title3 = projectBoxes.length === 1
+        ? "3. FEATURED COMPLETED ENGINEERING PROJECT (1 PROJECT)"
+        : `3. FEATURED COMPLETED ENGINEERING PROJECTS (${projectBoxes.length} PROJECTS)`;
 
-    projectsOrAboutSectionBlock = `==================================================
-${sectionTitle}
+      section3Parts.push(`==================================================
+${title3}
 ==================================================
-Display each project as a well-structured engineering case study card/section with clear subheadings: Overview & Tools, How It Was Built, Technical Challenge, and Solution & Result.
+Display each completed project on projects.html as a well-structured engineering case study card/section with clear subheadings: Overview & Tools, How It Was Built, Technical Challenge, and Solution & Result.
 
-${projectsDetails.trim()}`;
+${projectsDetails.trim()}`);
+    }
 
+    if (hasProjectIdeas) {
+      let ideasDetails = "";
+      ideaBoxes.forEach((box, idx) => {
+        const num = idx + 1;
+        const iTitle = box.querySelector(".idea-title").value.trim() || `[Project Idea ${num} Title]`;
+        const iTools = box.querySelector(".idea-tools").value.trim() || `[Planned tools & technologies]`;
+        const iWhat = box.querySelector(".idea-what").value.trim() || `[What the project is and problem solved]`;
+        const iHow = box.querySelector(".idea-how").value.trim() || `[How I plan to build and test it]`;
+        const iResult = box.querySelector(".idea-result").value.trim() || `[Expected result and impact]`;
+        const iImg = box.querySelector(".idea-img").value.trim();
+
+        ideasDetails += `--- PROJECT IDEA ${num} (PROPOSED / FUTURE BUILD) ---
+- Project Idea Title: ${iTitle}
+- Planned Tools & Technologies: ${iTools}
+- What the Project Is & Problem Solved: ${iWhat}
+- How I Plan to Build & Test It: ${iHow}
+- Expected Result & Impact: ${iResult}${iImg ? `
+- Concept Sketch / Diagram BSD Image: ${iImg}` : ""}
+
+`;
+      });
+
+      const title3a = ideaBoxes.length === 1
+        ? "3.a ENGINEERING PROJECT IDEA / FUTURE BUILD (1 IDEA)"
+        : `3.a ENGINEERING PROJECT IDEAS / FUTURE BUILDS (${ideaBoxes.length} IDEAS)`;
+
+      section3Parts.push(`==================================================
+${title3a}
+==================================================
+Display each proposed project idea clearly on projects.html (labeled as a "Project Concept / Future Build" so admissions reviewers clearly distinguish proposed ideas from completed prototypes) with subheadings: Concept & Problem, Planned Approach & Tools, and Expected Result.
+
+${ideasDetails.trim()}`);
+    }
+
+    if (hasExtracurriculars) {
+      section3Parts.push(`==================================================
+3.b EXTRACURRICULAR ACTIVITIES & HOBBIES (ON projects.html)
+==================================================
+Include a dedicated "Extracurricular Activities & Well-Rounded Life" section at the bottom of projects.html showcasing the student's non-academic activities:
+
+${extracurricularText.trim()}`);
+    }
+
+    mainShowcaseBlock = section3Parts.join("
+
+");
     navLinksList = "index.html, projects.html, achievements.html, and contact.html";
   } else {
+    // 0 completed projects AND 0 project ideas -> Page 2 becomes about.html
+    const extraNote = hasExtracurriculars
+      ? " + Extracurricular Activities & Hobbies section"
+      : "";
+
     architectureBlock = `- Multi-Page Architecture (with a sticky top navigation bar + mobile hamburger menu linking all 4 pages):
   1) index.html — Home (Hero banner with student photo, personal tagline, target university & engineering major, quick overview of skills, and navigation buttons to About Me and Achievements)
-  2) about.html — About Me & Engineering Motivation (Dedicated page featuring the full Statement of Purpose, academic background, and why I want to study engineering)
+  2) about.html — About Me & Engineering Motivation (Dedicated page featuring the full Statement of Purpose, academic background, and why I want to study engineering${extraNote})
   3) achievements.html — Achievements, Contests & Technical Skills (Structured timeline/cards for contests/camps + categorized technical skill badges)
   4) contact.html — Contact & Links (Direct email with interactive one-click "Copy Email" button, phone/Line ID, external links, and clean contact message form)`;
 
@@ -250,12 +458,23 @@ ${projectsDetails.trim()}`;
 - Personal Tagline: "${tagline}"
 - Profile Photo in BSD: ${profileImg}`;
 
-    projectsOrAboutSectionBlock = `==================================================
+    mainShowcaseBlock = `==================================================
 3. ABOUT ME & STATEMENT OF PURPOSE (ABOUT PAGE — about.html)
 ==================================================
 Present the student's background, academic readiness, and engineering motivation clearly on about.html:
 - Statement of Purpose:
 "${statement}"`;
+
+    if (hasExtracurriculars) {
+      mainShowcaseBlock += `
+
+==================================================
+3.a EXTRACURRICULAR ACTIVITIES & HOBBIES (ON about.html)
+==================================================
+Include a dedicated "Extracurricular Activities & Hobbies" section on about.html showcasing the student's non-academic activities:
+
+${extracurricularText.trim()}`;
+    }
 
     navLinksList = "index.html, about.html, achievements.html, and contact.html";
   }
@@ -303,15 +522,15 @@ ${architectureBlock}
 
 ${profileSectionBlock}
 
-${projectsOrAboutSectionBlock}
+${mainShowcaseBlock}
 
 ==================================================
-4. ACHIEVEMENTS, CONTESTS & ACTIVITIES (ACHIEVEMENT PAGE — achievements.html)
+4. ACHIEVEMENTS, CONTESTS & ACTIVITIES
 ==================================================
 ${achievementsText.trim()}
 
 ==================================================
-5. TECHNICAL & PERSONAL SKILLS (ACHIEVEMENT PAGE — achievements.html)
+5. TECHNICAL & PERSONAL SKILLS
 ==================================================
 - Programming & Software: ${skillsProg}
 - Hardware, CAD & Lab Tools: ${skillsHw}
@@ -319,7 +538,7 @@ ${achievementsText.trim()}
 - Languages & Soft Skills: ${skillsSoft}
 
 ==================================================
-6. CONTACT INFORMATION & EXTERNAL LINKS (CONTACT PAGE — contact.html)
+6. CONTACT INFORMATION & EXTERNAL LINKS
 ==================================================
 - Email: ${email}
 - Phone / Line ID: ${phoneLine}${githubLink ? `
@@ -355,15 +574,24 @@ copyPromptBtn.addEventListener("click", async () => {
   }, 2400);
 });
 
-// Add Project Button
+// Add Buttons
 addProjectBtn.addEventListener("click", () => {
   createProjectRow();
   buildPrompt();
 });
 
-// Add Achievement Button
+addProjectIdeaBtn.addEventListener("click", () => {
+  createProjectIdeaRow();
+  buildPrompt();
+});
+
 addAchievementBtn.addEventListener("click", () => {
   createAchievementRow();
+  buildPrompt();
+});
+
+addExtracurricularBtn.addEventListener("click", () => {
+  createExtracurricularRow();
   buildPrompt();
 });
 
@@ -390,13 +618,15 @@ fillDemoBtn.addEventListener("click", () => {
     solution: "Implemented a median-filter algorithm taking 15 samples per burst and added a stilling-well PVC pipe around the sensor, reducing false readings by 94% over a 2-week test.",
     img: "flood-buoy-prototype.jpg, sensor-wiring.jpg"
   });
-  createProjectRow({
-    title: "Offline Rice Leaf Disease Classifier App (Solo Developer)",
-    skills: "Python, TensorFlow Lite, OpenCV, HTML/CSS/JavaScript",
-    process: "Collected and augmented 2,400 labeled leaf images, trained a lightweight MobileNetV2 model, and converted it to TensorFlow Lite inside a mobile-friendly web interface that works offline in rural farms.",
-    challenge: "Model accuracy dropped significantly when photos were taken under harsh midday sunlight or shadows.",
-    solution: "Added brightness/contrast normalization in OpenCV preprocessing and retrained with outdoor lighting augmentations, improving field validation accuracy from 76% to 91%.",
-    img: "rice-ai-demo.jpg"
+
+  projectIdeasList.innerHTML = "";
+  createProjectIdeaRow({
+    title: "AI-Assisted School Zone Traffic Light Optimizer",
+    tools: "Python, OpenCV, Raspberry Pi, SUMO Traffic Simulator",
+    what: "Heavy morning congestion outside our school delays buses and creates pedestrian safety risks. This vision-based controller estimates queue lengths and dynamically adjusts green-light timing.",
+    how: "Train a lightweight vehicle-counting model on recorded morning traffic footage, test signal timing algorithms in SUMO simulation, and prototype on a Raspberry Pi camera unit.",
+    result: "Aiming to reduce average morning vehicle wait time by 20–30% in simulation and produce a low-cost intersection blueprint.",
+    img: "traffic-idea-sketch.png"
   });
 
   achievementsList.innerHTML = "";
@@ -413,11 +643,12 @@ fillDemoBtn.addEventListener("click", () => {
     desc: "Led sensor calibration and autonomous navigation coding for a disaster-response rover.",
     img: "robotics-award.jpg"
   });
-  createAchievementRow({
-    name: "School Robotics & Maker Club",
-    award: "2024–2025 — Vice President",
-    desc: "Organized weekly Arduino & 3D-printing workshops for 45 junior high school students.",
-    img: "maker-club-workshop.jpg"
+
+  extracurricularList.innerHTML = "";
+  createExtracurricularRow({
+    name: "Varsity Basketball Team Captain (2024–2025)",
+    img: "basketball-team.jpg",
+    desc: "Trained 4 days a week, coordinated team plays during inter-school tournaments, and learned how to stay calm and communicate clearly under pressure."
   });
 
   document.getElementById("skillsProg").value = "C/C++, Python, HTML5, CSS3, JavaScript, Git";
@@ -429,6 +660,7 @@ fillDemoBtn.addEventListener("click", () => {
   document.getElementById("phoneLine").value = "089-555-0192 / Line: ton_maker";
   document.getElementById("githubLink").value = "https://github.com/ton-engineering";
 
+  updateProjectUIState();
   buildPrompt();
 });
 
@@ -437,11 +669,13 @@ clearFormBtn.addEventListener("click", () => {
   form.reset();
   projectsList.innerHTML = "";
   createProjectRow();
-  createProjectRow();
+  projectIdeasList.innerHTML = "";
   achievementsList.innerHTML = "";
   achievementCount = 0;
   createAchievementRow();
   createAchievementRow();
+  extracurricularList.innerHTML = "";
+  updateProjectUIState();
   buildPrompt();
 });
 
@@ -451,9 +685,10 @@ form.querySelectorAll("input, select, textarea").forEach((el) => {
   el.addEventListener("change", buildPrompt);
 });
 
-// Initialize with 2 project rows and 2 achievement rows
+// Initialize default rows
 createProjectRow();
-createProjectRow();
+achievementsList.innerHTML = "";
 createAchievementRow();
 createAchievementRow();
+updateProjectUIState();
 buildPrompt();

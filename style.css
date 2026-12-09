@@ -4,6 +4,7 @@
   --surface-alt: #f8fafc;
   --primary: #1d4ed8;
   --primary-hover: #1e40af;
+  --teal: #0f766e;
   --navy: #0f172a;
   --text: #1e293b;
   --muted: #64748b;
@@ -116,13 +117,14 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
+  min-width: 30px;
   height: 28px;
-  border-radius: 50%;
+  padding: 0 6px;
+  border-radius: 999px;
   background: var(--primary);
   color: #ffffff;
   font-weight: 700;
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   flex-shrink: 0;
 }
 
@@ -146,6 +148,14 @@ body {
   position: relative;
 }
 
+.sub-box.idea-box {
+  border-left-color: var(--teal);
+}
+
+.sub-box.extra-box {
+  border-left-color: #6366f1;
+}
+
 .sub-box-top {
   display: flex;
   justify-content: space-between;
@@ -157,6 +167,14 @@ body {
   font-size: 1rem;
   color: var(--primary);
   margin: 0;
+}
+
+.sub-box.idea-box .sub-box-top h3 {
+  color: var(--teal);
+}
+
+.sub-box.extra-box .sub-box-top h3 {
+  color: #4f46e5;
 }
 
 .empty-projects-note {
