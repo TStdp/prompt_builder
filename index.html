@@ -4,19 +4,30 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BSD Engineering Portfolio Prompt Builder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <header class="topbar">
+    <div class="blueprint-grid-overlay"></div>
     <div class="container topbar-inner">
-      <div>
-        <span class="badge">TCAS Engineering Workshop</span>
+      <div class="brand-block">
+        <div class="badge-row">
+          <span class="badge">TCAS Engineering Workshop</span>
+          <span class="version-pill">v5.0 Blueprint Studio</span>
+        </div>
         <h1>BSD Engineering Portfolio Prompt Builder</h1>
-        <p class="subtitle">Fill in your portfolio details below to generate a ready-to-paste AI prompt for the BSD platform.</p>
+        <p class="subtitle">Design your 4-page engineering admissions website in seconds — fill in your details and copy the AI prompt straight into BSD.</p>
       </div>
       <div class="topbar-actions">
-        <button type="button" id="fillDemoBtn" class="btn btn-secondary">Fill Sample Data</button>
-        <button type="button" id="clearFormBtn" class="btn btn-ghost">Clear All</button>
+        <button type="button" id="fillDemoBtn" class="btn btn-secondary">
+          <span class="btn-icon">✨</span> Fill Sample Data
+        </button>
+        <button type="button" id="clearFormBtn" class="btn btn-ghost">
+          <span class="btn-icon">↺</span> Clear All
+        </button>
       </div>
     </div>
   </header>
@@ -26,10 +37,13 @@
     <form id="portfolioForm" class="form-column" autocomplete="off">
       
       <!-- Section 1: Website Preferences -->
-      <section class="card">
+      <section class="card card-theme">
         <div class="card-header">
           <span class="step-num">1</span>
-          <h2>Website Design &amp; Language Preferences</h2>
+          <div>
+            <h2>Website Design &amp; Language Preferences</h2>
+            <p class="card-sub">Choose your target admissions program language and visual style</p>
+          </div>
         </div>
         <div class="grid-2">
           <div class="field">
@@ -42,7 +56,7 @@
           </div>
           <div class="field">
             <label for="visualTheme">Visual Style &amp; Color Theme</label>
-            <input type="text" id="visualTheme" name="visualTheme" placeholder="e.g., Dark slate with neon cyan accents, Clean navy & white blueprint, or Minimalist pastel blue" />
+            <input type="text" id="visualTheme" name="visualTheme" placeholder="e.g., Dark slate with neon cyan accents, Clean navy & white blueprint" />
           </div>
         </div>
         <div class="field">
@@ -52,10 +66,13 @@
       </section>
 
       <!-- Section 2: Personal Info & Statement -->
-      <section class="card">
+      <section class="card card-profile">
         <div class="card-header">
           <span class="step-num">2</span>
-          <h2>Your Info &amp; Statement of Purpose</h2>
+          <div>
+            <h2>Your Info &amp; Statement of Purpose</h2>
+            <p class="card-sub">Introduce yourself and explain why you want to study engineering</p>
+          </div>
         </div>
         <div class="grid-2">
           <div class="field">
@@ -88,43 +105,54 @@
       </section>
 
       <!-- Section 3: Featured Completed Projects (0 to 2 Projects) -->
-      <section class="card">
+      <section class="card card-projects">
         <div class="card-header">
           <span class="step-num">3</span>
-          <h2>Featured Engineering Projects (0 to 2 Completed Projects)</h2>
+          <div>
+            <h2>Featured Engineering Projects (0 to 2 Completed)</h2>
+            <p class="card-sub">Showcase builds you have already tested and completed</p>
+          </div>
         </div>
-        <p class="section-hint">Add up to 2 completed projects you have already built. If you don't have completed projects yet, remove these boxes and add Project Ideas in 3.a below—or leave both empty to turn the Projects page into a dedicated <strong>About Me</strong> page.</p>
+        <p class="section-hint">Add up to 2 completed projects. Don't have completed projects yet? Remove these boxes and add <strong>Project Ideas</strong> in Section 3.a below—or leave both empty to turn the Projects page into a dedicated <strong>About Me</strong> page.</p>
         <div id="projectsList" class="dynamic-list"></div>
         <button type="button" id="addProjectBtn" class="btn btn-outline">+ Add Completed Engineering Project (0/2)</button>
       </section>
 
       <!-- Section 3.a: Project Ideas / Future Projects (0 to 2 Ideas) -->
-      <section class="card">
+      <section class="card card-ideas">
         <div class="card-header">
-          <span class="step-num">3.a</span>
-          <h2>Engineering Project Ideas / Future Builds (0 to 2 Ideas)</h2>
+          <span class="step-num step-teal">3.a</span>
+          <div>
+            <h2>Engineering Project Ideas / Future Builds (0 to 2 Ideas)</h2>
+            <p class="card-sub">Share concepts you plan to prototype in university or are currently designing</p>
+          </div>
         </div>
-        <p class="section-hint">Have a project concept you plan to build in university or are currently designing? Add up to 2 project ideas here (you can use both Section 3 and 3.a, only one of them, or neither).</p>
+        <p class="section-hint">Explain what problem your idea solves, how you plan to build/test it, and your expected result. You can use Section 3 and 3.a together, either one alone, or neither.</p>
         <div id="projectIdeasList" class="dynamic-list"></div>
-        <button type="button" id="addProjectIdeaBtn" class="btn btn-outline">+ Add Engineering Project Idea (0/2)</button>
+        <button type="button" id="addProjectIdeaBtn" class="btn btn-outline btn-outline-teal">+ Add Engineering Project Idea (0/2)</button>
       </section>
 
       <!-- Section 4: Achievements & Contests -->
-      <section class="card">
+      <section class="card card-achievements">
         <div class="card-header">
           <span class="step-num">4</span>
-          <h2>Achievements, Contests &amp; Activities</h2>
+          <div>
+            <h2>Achievements, Contests &amp; Activities</h2>
+            <p class="card-sub">Competitions, POSN (สอวน.) camps, hackathons, and STEM leadership</p>
+          </div>
         </div>
-        <p class="section-hint">Add competitions, POSN (สอวน.) camps, hackathons, robotics tournaments, or STEM club leadership roles.</p>
         <div id="achievementsList" class="dynamic-list"></div>
         <button type="button" id="addAchievementBtn" class="btn btn-outline">+ Add Another Achievement / Contest</button>
       </section>
 
       <!-- Section 5: Technical & Personal Skills -->
-      <section class="card">
+      <section class="card card-skills">
         <div class="card-header">
           <span class="step-num">5</span>
-          <h2>Technical &amp; Personal Skills</h2>
+          <div>
+            <h2>Technical &amp; Personal Skills</h2>
+            <p class="card-sub">List your software, hardware, lab, math, and communication strengths</p>
+          </div>
         </div>
         <div class="grid-2">
           <div class="field">
@@ -149,10 +177,13 @@
       </section>
 
       <!-- Section 6: Contact Information -->
-      <section class="card">
+      <section class="card card-contact">
         <div class="card-header">
           <span class="step-num">6</span>
-          <h2>Contact Information &amp; Links</h2>
+          <div>
+            <h2>Contact Information &amp; Links</h2>
+            <p class="card-sub">How admissions officers can reach you</p>
+          </div>
         </div>
         <div class="grid-2">
           <div class="field">
@@ -171,48 +202,61 @@
       </section>
 
       <!-- Section 7: Extracurricular Activities & Hobbies (Optional) -->
-      <section class="card">
+      <section class="card card-extra">
         <div class="card-header">
-          <span class="step-num">7</span>
-          <h2>Extracurricular Activities &amp; Hobbies (Optional)</h2>
+          <span class="step-num step-indigo">7</span>
+          <div>
+            <h2>Extracurricular Activities &amp; Hobbies (Optional)</h2>
+            <p class="card-sub">Sports, music, volunteering, or clubs — featured on your Projects / About page</p>
+          </div>
         </div>
-        <p class="section-hint">Optional: Add non-academic activities (such as sports, music, volunteering, or school clubs) with an optional action photo. If added, these will be featured on your Projects / About page.</p>
+        <p class="section-hint">Show admissions professors you are well-rounded! Add 1–2 non-academic activities with an optional BSD photo.</p>
         <div id="extracurricularList" class="dynamic-list"></div>
-        <button type="button" id="addExtracurricularBtn" class="btn btn-outline">+ Add Extracurricular Activity / Hobby</button>
+        <button type="button" id="addExtracurricularBtn" class="btn btn-outline btn-outline-indigo">+ Add Extracurricular Activity / Hobby</button>
       </section>
     </form>
 
     <!-- Right Column: Live Generated Prompt & Copy Button -->
     <aside class="output-column">
       <div class="sticky-panel">
+        <div class="terminal-topbar">
+          <div class="window-dots">
+            <span class="dot dot-red"></span>
+            <span class="dot dot-amber"></span>
+            <span class="dot dot-green"></span>
+          </div>
+          <span class="terminal-label">BSD_MASTER_PROMPT.txt</span>
+          <span id="pageModeBadge" class="mode-badge">4 Pages: Projects Mode</span>
+        </div>
+
         <div class="output-header">
           <div>
             <span class="live-dot"></span>
-            <h2>Ready-to-Use BSD AI Prompt</h2>
+            <h2>Live AI Prompt</h2>
           </div>
           <button type="button" id="copyPromptBtn" class="btn btn-primary">
             <span id="copyBtnText">Copy Prompt</span>
           </button>
         </div>
-        <p class="output-hint">Updates automatically as you type. Click <strong>Copy Prompt</strong>, open BSD's AI assistant, paste it in, and generate your multi-page engineering portfolio!</p>
+        <p class="output-hint">Updates live as you type. Click <strong>Copy Prompt</strong> and paste it directly into BSD's AI website generator.</p>
         
         <div class="prompt-box-wrapper">
           <textarea id="generatedPrompt" readonly aria-label="Generated AI Prompt"></textarea>
         </div>
 
         <div class="quick-checklist">
-          <h3>Before You Paste into BSD:</h3>
+          <h3>Pre-Flight Checklist Before Pasting:</h3>
           <ul>
             <li>Upload your headshot, project photos, certificates, and activity photos into BSD's file manager first.</li>
-            <li>Make sure the image filenames typed in the form match your uploaded BSD files.</li>
-            <li>After BSD generates your site, click every page link to test.</li>
+            <li>Verify that every image filename in the prompt matches your uploaded BSD file name.</li>
+            <li>After BSD generates your site, click every top-bar link to test all 4 pages.</li>
           </ul>
         </div>
       </div>
     </aside>
   </main>
 
-  <div id="toast" class="toast" role="status" aria-live="polite">Prompt copied to clipboard! Ready to paste into BSD AI.</div>
+  <div id="toast" class="toast" role="status" aria-live="polite">✓ Prompt copied! Ready to paste into BSD AI.</div>
 
   <script src="script.js"></script>
 </body>
